@@ -1,8 +1,7 @@
-export TERM="xterm-256color" # avoid issues with some apps in alacritty or ghostty
 export PATH="$HOME/.local/bin:$HOME/go/bin:$HOME/.lmstudio/bin:$PATH"
 
-export LANG=cs_CZ.UTF-8
-export LC_ALL=cs_CZ.UTF-8
+# /etc/zprofile defaults LANG to C.UTF-8; promote to Czech where generated (macOS: UTF, Linux: utf8)
+[[ "$(locale -a)" == *cs_CZ.[Uu][Tt][Ff]* ]] && export LANG=cs_CZ.UTF-8 || export LANG=C.UTF-8
 
 command_exists() { (( $+commands[$1] || $+functions[$1] )) }
 
@@ -10,14 +9,6 @@ if [ -d "/opt/homebrew" ]; then
    eval "$(/opt/homebrew/bin/brew shellenv)"
 elif [ -d "/home/linuxbrew/.linuxbrew" ]; then
     eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
-fi
-
-# Syntax highlighting plugin
-if [ -f "/usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]; then
-    source "/usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" # Linux
-fi
-if command_exists brew && [ -f "$(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]; then
-    source $(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh # macOS
 fi
 
 if [ -d "$HOME/.oh-my-zsh" ]; then
