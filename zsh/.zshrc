@@ -2,6 +2,10 @@ export PATH="$HOME/.local/bin:$HOME/go/bin:$HOME/.lmstudio/bin:$PATH"
 
 [[ -n "$SSH_CONNECTION" && "$TERM" == xterm-ghostty* ]] && export TERM="xterm-256color"
 
+# macOS defaults config to ~/Library/Application Support; XDG-aware tools (superfile) only
+# look in ~/.config when this is set. Linux already defaults to ~/.config, so keep it Darwin-only.
+[[ "$OSTYPE" == darwin* ]] && export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+
 # /etc/zprofile defaults LANG to C.UTF-8; promote to Czech where generated (macOS: UTF, Linux: utf8)
 [[ "$(locale -a)" == *cs_CZ.[Uu][Tt][Ff]* ]] && export LANG=cs_CZ.UTF-8 || export LANG=C.UTF-8
 
