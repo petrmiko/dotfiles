@@ -1,4 +1,7 @@
 # Only overrides live here. Missing keys fall back to superfile's built-in
 # defaults, so upgrades pick up new settings without rewriting this file.
+# ignore_missing_fields silences the missing-key banner that override-only
+# files trigger on every launch (it also hides typos, so keep this file short).
 theme = "catppuccin-mocha"
 zoxide_support = true
+ignore_missing_fields = true
