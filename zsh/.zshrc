@@ -1,5 +1,7 @@
 export PATH="$HOME/.local/bin:$HOME/go/bin:$HOME/.lmstudio/bin:$PATH"
 
+[[ -n "$SSH_CONNECTION" && "$TERM" == xterm-ghostty* ]] && export TERM="xterm-256color"
+
 # /etc/zprofile defaults LANG to C.UTF-8; promote to Czech where generated (macOS: UTF, Linux: utf8)
 [[ "$(locale -a)" == *cs_CZ.[Uu][Tt][Ff]* ]] && export LANG=cs_CZ.UTF-8 || export LANG=C.UTF-8
 
