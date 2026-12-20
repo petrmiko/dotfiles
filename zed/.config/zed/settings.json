@@ -1,28 +1,19 @@
 // # https://zed.dev/docs/configuring-zed
 {
 	"diff_view_style": "split",
- "cli_default_open_behavior": "existing_window",
- "edit_predictions": {
-		"ollama": {
-   "max_output_tokens": 512,
-   "model": "qwen2.5-coder:3b-base",
-   "api_url": "http://localhost:11434"
-  },
-  "open_ai_compatible_api": {
-   "api_url": "",
-   "model": ""
-  },
-  "provider": "ollama"
-	},
+	"cli_default_open_behavior": "existing_window",
 	"agent_servers": {
 		"cursor": {
-   "type": "registry"
-  },
-  "claude-acp": {
+			"type": "registry"
+		},
+		"codex-acp": {
+			"type": "registry"
+		},
+		"claude-acp": {
 			"default_config_options": {
-    "model": "opus"
-   },
-   "type": "registry"
+				"model": "opus"
+			},
+			"type": "registry"
 		}
 	},
 	"project_panel": {
@@ -35,8 +26,10 @@
 		"dock": "left"
 	},
 	"agent": {
-		"sidebar_side": "right",
-  "dock": "right",
+		"dock": "right",
+		"threads_sidebar": {
+			"position": "right"
+		},
 		"favorite_models": [],
 		"model_parameters": []
 	},
@@ -55,12 +48,22 @@
 		"dark": "Carbonfox"
 	},
 	"buffer_font_family": "JetBrainsMono Nerd Font",
+	"buffer_font_size": 15,
+	"ui_font_size": 16,
 	"buffer_font_fallbacks": [
-		"Noto Color Emoji"
+		"Noto Color Emoji",
+		"Symbola"
 	],
 	"ui_font_fallbacks": [
-		"Noto Color Emoji"
+		"Noto Color Emoji",
+		"Symbola"
 	],
+	"terminal": {
+		"font_fallbacks": [
+			"Noto Color Emoji",
+			"Symbola"
+		]
+	},
 	"preview_tabs": {
 		"enabled": false,
 	},
