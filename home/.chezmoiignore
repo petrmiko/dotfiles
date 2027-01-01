@@ -1,0 +1,12 @@
+{{ if eq .chezmoi.os "windows" }}
+.zshrc
+.config/*
+!.config/atuin
+!.config/fastfetch
+!.config/git
+!.config/mise
+!.config/starship.toml
+{{ else }}
+AppData
+Documents
+{{ end }}

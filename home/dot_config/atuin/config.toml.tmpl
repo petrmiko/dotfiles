@@ -11,6 +11,7 @@ model = "fast"
 [daemon]
 enabled = true
 autostart = true
+{{- if ne .chezmoi.os "windows" }}
 
 [pty_proxy]
 enabled = true
@@ -19,3 +20,4 @@ enabled = true
 enabled = true
 width = "80%"
 height = "60%"
+{{- end }}

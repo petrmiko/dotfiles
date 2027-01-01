@@ -4,6 +4,7 @@ pi = "latest"
 
 [settings]
 idiomatic_version_file_enable_tools = ['node']
+{{- if eq .chezmoi.os "darwin" }}
 
 [bootstrap.settings.macos.defaults."com.apple.dock"]
 autohide = true
@@ -21,3 +22,4 @@ FXPreferredViewStyle = "Nlsv"
 [bootstrap.hooks]
 # mise doesn't relaunch apps, so Dock/Finder changes would only show after logout
 post-defaults = "killall Dock Finder"
+{{- end }}

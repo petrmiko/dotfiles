@@ -14,7 +14,7 @@
     "title",
     {"type": "separator", "string": "─"},
 
-    {"type": "os",       "key": "  os",       "keyColor": "magenta"},
+    {"type": "os",       "key": "{{ if eq .chezmoi.os "darwin" }}{{ else if eq .chezmoi.os "windows" }}{{ else }}{{ end }}  os",       "keyColor": "magenta"},
     {"type": "host",     "key": "󰌢  host",     "keyColor": "magenta"},
     {"type": "kernel",   "key": "  kernel",   "keyColor": "magenta"},
 

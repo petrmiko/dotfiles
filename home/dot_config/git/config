@@ -25,8 +25,6 @@
 	branch = true
 	short = true
 	show-stash = true
-[include]
-	path = ~/.gitconfig.local
 [init]
 	defaultBranch = main
 [interactive]
@@ -34,3 +32,5 @@
 [delta]
 	line-numbers = true
 	navigate = true
+[include]
+	path = ~/.gitconfig.local
