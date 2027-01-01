@@ -2,26 +2,31 @@ export PATH="$HOME/.local/bin:$HOME/go/bin:$HOME/.lmstudio/bin:$PATH"
 
 [[ -n "$SSH_CONNECTION" && "$TERM" == xterm-ghostty* ]] && export TERM="xterm-256color"
 
+{{ if eq .chezmoi.os "darwin" }}
 # macOS defaults config to ~/Library/Application Support; XDG-aware tools (superfile) only
-# look in ~/.config when this is set. Linux already defaults to ~/.config, so keep it Darwin-only.
-[[ "$OSTYPE" == darwin* ]] && export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+# look in ~/.config when this is set.
+export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+{{ end }}
 
 # /etc/zprofile defaults LANG to C.UTF-8; promote to Czech where generated (macOS: UTF, Linux: utf8)
 [[ "$(locale -a)" == *cs_CZ.[Uu][Tt][Ff]* ]] && export LANG=cs_CZ.UTF-8 || export LANG=C.UTF-8
 
 command_exists() { (( $+commands[$1] || $+functions[$1] )) }
 
-if [ -d "/opt/homebrew" ]; then
-   eval "$(/opt/homebrew/bin/brew shellenv)"
-elif [ -d "/home/linuxbrew/.linuxbrew" ]; then
-    eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
-fi
+for brew_bin in /opt/homebrew/bin/brew /home/linuxbrew/.linuxbrew/bin/brew; do
+    if [ -x "$brew_bin" ]; then
+        eval "$("$brew_bin" shellenv)"
+        break
+    fi
+done
+unset brew_bin
 
-if [ -d "$HOME/.oh-my-zsh" ]; then
-    export ZSH="$HOME/.oh-my-zsh"
-elif [ -d "/usr/share/oh-my-zsh" ]; then
-    export ZSH="/usr/share/oh-my-zsh"
-fi
+for ZSH in "$HOME/.oh-my-zsh" /usr/share/oh-my-zsh "$ZSH"; do
+    if [ -n "$ZSH" ] && [ -f "$ZSH/oh-my-zsh.sh" ]; then
+        export ZSH
+        break
+    fi
+done
 if [ -f "$ZSH/oh-my-zsh.sh" ]; then
     HIST_STAMPS="dd.mm.yyyy"
     ZSH_CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/oh-my-zsh"
